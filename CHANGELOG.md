@@ -1,6 +1,35 @@
-# Release notes for project oneclient-pkg
+Release notes for project oneclient-pkg
+=======================================
 
-## CHANGELOG
+CHANGELOG
+---------
+
+### 26.0-beta.1
+
+-   **VFS-13955** Improved handling of .\_\_onedata**file\_id** prefix.
+-   **VFS-13950** Added optional --provider-id flag for ones3 to bypass
+    automatic provider id resolution.
+-   **VFS-13052** Fixed handling of symlinks between spaces.
+-   **VFS-12925** Fixed handling of conflicting space names
+    disambiguation in oneclient and ones3.
+-   **VFS-12918** Added --allowed-host Oneclient command line option
+    enabling users to filter Oneprovider hosts to which Oneclient can
+    connect.
+-   **VFS-12861** REST API: every error now returns the HTTP status and
+    the POSIX error code of its class, such as 409 for a request that
+    the state of the system doesn't allow, and POSIX errors return the
+    status that matches their errno instead of 400; an error may carry a
+    `hint`. A client that relied on a status code or a description must
+    recognize errors by their `id` and `errno`. Oneclient receives the
+    POSIX error codes that storages report instead of EAGAIN or a
+    timeout.
+-   **VFS-12794** Enabled specifying multiple preferred Oneprovider
+    hosts in Oneclient CLI using -H option.
+-   **VFS-12036** Added support for multiple per-space Oneproviders in a
+    single Oneclient mountpoint.
+-   **VFS-5684** Oneclient and Oneprovider: removed unused messages and
+    fields from the protocol between them. Oneprovider 26.0 works only
+    with Oneclient 26.x, so both must be upgraded together.
 
 ### 25.2
 
